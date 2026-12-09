@@ -12,12 +12,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - php: 7.1
-            phpunit: 6.5.14
-            phpunit_config_file: 'phpunit.xml.dist'
-          - php: 7.1
-            phpunit: 7.5
-            phpunit_config_file: 'phpunit.xml.dist'
           - php: 7.2
             phpunit: 6.5.14
             phpunit_config_file: 'phpunit.xml.dist'
