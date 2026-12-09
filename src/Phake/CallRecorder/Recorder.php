@@ -87,8 +87,8 @@ class Recorder
     public function recordCall(Call $call)
     {
         $this->calls[]                           = $call;
-        $this->positions[spl_object_id($call)] = new Position(self::$lastPosition++);
-        $this->unverifiedCalls[spl_object_id($call)] = $call;
+        $this->positions[spl_object_hash($call)] = new Position(self::$lastPosition++);
+        $this->unverifiedCalls[spl_object_hash($call)] = $call;
     }
 
     /**
@@ -123,7 +123,7 @@ class Recorder
     public function getCallInfo(Call $call)
     {
         if (in_array($call, $this->calls, true)) {
-            return new CallInfo($call, $this->positions[spl_object_id($call)]);
+            return new CallInfo($call, $this->positions[spl_object_hash($call)]);
         }
         return null;
     }
@@ -136,7 +136,7 @@ class Recorder
      */
     public function markCallVerified(Call $call)
     {
-        unset($this->unverifiedCalls[spl_object_id($call)]);
+        unset($this->unverifiedCalls[spl_object_hash($call)]);
     }
 
     /**
